@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2b46">
+<title>منصة إفهم كود — الامتحانات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e9f8f'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' text-anchor='middle' fill='%23062a26'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0f2b46; --navy-2:#173b5e; --teal:#0e9f8f; --teal-2:#0b8578;
+    --gold:#e0a900; --red:#d94a4a; --green:#12855f;
+    --bg:#f2f5f9; --card:#ffffff; --line:#dfe6ee; --ink:#16222f; --muted:#65758a;
+    --r:16px; --shadow:0 6px 24px rgba(15,43,70,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--teal-2)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+  header.top{
+    background:linear-gradient(135deg,var(--navy),var(--navy-2));
+    color:#fff;padding:18px 0 22px;margin-bottom:22px;
+    border-bottom:4px solid var(--teal);
+  }
+  header.top .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),#37c6b3);
+    display:grid;place-items:center;font-weight:800;font-size:20px;color:#062a26;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)
+  }
+  .brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:#b9cade}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+  h2{font-size:18px;margin:0 0 12px}
+  .muted{color:var(--muted);font-size:13.5px}
+  label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px}
+  input[type=text]{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    font:inherit;background:#fbfdff;color:var(--ink)
+  }
+  input[type=text]:focus{outline:none;border-color:var(--teal);background:#fff}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 20px;border-radius:12px;border:0;font:inherit;font-weight:800;
+    background:var(--teal);color:#fff;cursor:pointer;transition:.15s transform,.15s background
+  }
+  .btn:hover{background:var(--teal-2)}
+  .btn:active{transform:scale(.985)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn.ghost:hover{background:#f6f9fc}
+  .btn.navy{background:var(--navy)}
+  .btn.navy:hover{background:var(--navy-2)}
+  .btn.wide{width:100%}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+  .exams{display:grid;gap:10px;margin:0 0 18px}
+  .examcard{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfdff;cursor:pointer
+  }
+  .examcard:hover{border-color:var(--teal);background:#f2fbfa}
+  .examcard b{font-size:15px}
+  .examcard .meta{font-size:12.5px;color:var(--muted)}
+  .code{
+    font-family:ui-monospace,Consolas,monospace;background:var(--navy);color:#fff;
+    border-radius:8px;padding:3px 9px;font-size:12.5px;letter-spacing:1px;direction:ltr
+  }
+  .alert{border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 14px;display:none}
+  .alert.err{display:block;background:#fdecec;border:1px solid #f5c2c2;color:#8f2626}
+  .alert.ok{display:block;background:#e9f7f2;border:1px solid #b9e2d3;color:#14624a}
+  /* exam */
+  .bar{
+    position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(15,43,70,.06)
+  }
+  .bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .timer{
+    font-weight:800;font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;
+    padding:6px 12px;border-radius:10px;font-size:14px;direction:ltr
+  }
+  .timer.warn{background:var(--red)}
+  .prog{flex:1;font-size:13px;color:var(--muted);text-align:center}
+  .qtext{font-size:19px;font-weight:800;margin:6px 0 18px;line-height:1.8}
+  .opts{display:grid;gap:10px}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;text-align:right;width:100%;
+    border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;
+    font:inherit;font-size:15.5px;cursor:pointer;transition:.12s
+  }
+  .opt:hover{border-color:var(--teal);background:#f6fdfc}
+  .opt .ltr{
+    flex:0 0 30px;height:30px;border-radius:9px;background:#eef3f8;color:var(--navy);
+    display:grid;place-items:center;font-weight:800;font-size:14px
+  }
+  .opt.sel{border-color:var(--teal);background:#eafaf6;box-shadow:0 0 0 3px rgba(14,159,143,.14)}
+  .opt.sel .ltr{background:var(--teal);color:#fff}
+  .navrow{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+  .dots{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .dot{
+    width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;
+    font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)
+  }
+  .dot.done{background:#eafaf6;border-color:#9fded2;color:var(--teal-2)}
+  .dot.cur{background:var(--navy);border-color:var(--navy);color:#fff}
+  .dot.cur.done{box-shadow:inset 0 0 0 2.5px #37c6b3}
+  /* result */
+  .scorewrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .ring{width:132px;height:132px;flex:0 0 auto;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .val{
+    position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums
+  }
+  .badge{display:inline-block;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:800}
+  .badge.pass{background:#e9f7f2;color:var(--green)}
+  .badge.fail{background:#fdecec;color:#a12b2b}
+  .review{border-top:1px dashed var(--line);margin-top:20px;padding-top:8px}
+  .rev{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fff}
+  .rev .q{font-weight:800;margin:0 0 8px}
+  .rev .line{font-size:14px;margin:4px 0}
+  .rev .bad{color:#a12b2b;font-weight:700}
+  .rev .good{color:var(--green);font-weight:700}
+  .rev .exp{background:#f7fafc;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;color:#33475c}
+  .cert{
+    background:#fff;border:3px double var(--gold);border-radius:18px;padding:26px;text-align:center;margin-top:20px
+  }
+  .cert h3{margin:0;font-size:22px;color:var(--navy)}
+  .cert .who{font-size:26px;font-weight:800;margin:14px 0;color:var(--teal-2)}
+  .cert .row{display:flex;justify-content:space-around;margin-top:18px;font-size:14px;color:var(--muted)}
+  footer.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+  .hidden{display:none !important}
+  .spin{
+    width:34px;height:34px;border-radius:50%;border:3px solid #dbe6ef;border-top-color:var(--teal);
+    animation:sp .8s linear infinite;margin:0 auto 10px
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media print{
+    body{background:#fff}
+    header.top,.bar,.navrow,.dots,.no-print,footer.foot{display:none !important}
+    .wrap{max-width:100%;padding:0}
+    .card{box-shadow:none;border:0}
+    .cert{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">إ</div>
+      <div>
+        <h1 id="brandName">منصة إفهم كود</h1>
+        <p id="brandSub">امتحانات إلكترونية</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- الرئيسية -->
+  <section id="view-home">
+    <div id="homeAlert" class="alert"></div>
+    <div class="card">
+      <h2>ابدأ الامتحان</h2>
+      <p class="muted" id="welcomeText">اكتب اسمك، واختار الامتحان. بالتوفيق.</p>
+      <div class="grid2">
+        <div>
+          <label for="nameInput">الاسم</label>
+          <input id="nameInput" type="text" placeholder="اسمك بالكامل" autocomplete="name">
+        </div>
+        <div>
+          <label for="codeInput">كود الامتحان</label>
+          <input id="codeInput" type="text" placeholder="مثال: MEDIA1" autocapitalize="characters" spellcheck="false">
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn wide" id="startBtn">ابدأ الامتحان</button>
+      </div>
+    </div>
+
+    <div id="resumeBox" class="card hidden" style="margin-top:16px;border-color:#9fded2;background:#f4fdfa">
+      <h2 style="font-size:16px;margin-bottom:6px">عندك امتحان مفتوح</h2>
+      <p class="muted" id="resumeText" style="margin:0 0 12px"></p>
+      <button class="btn" id="resumeBtn">كمّل الامتحان</button>
+      <button class="btn ghost" id="dropBtn">امسحه وابدأ من جديد</button>
+    </div>
+
+    <div style="margin:22px 0 10px" id="examsHead" class="hidden">
+      <h2 style="font-size:16px;margin:0 0 4px">الامتحانات المتاحة</h2>
+      <p class="muted" style="margin:0 0 10px">دوس على الامتحان عشان الكود يتكتب لوحده.</p>
+    </div>
+    <div class="exams" id="examList"></div>
+
+    <footer class="foot" id="footText"></footer>
+  </section>
+
+  <!-- تحميل -->
+  <section id="view-loading" class="hidden">
+    <div class="card" style="text-align:center;padding:40px">
+      <div class="spin"></div>
+      <p class="muted" id="loadingText">لحظة...</p>
+    </div>
+  </section>
+
+  <!-- الامتحان -->
+  <section id="view-exam" class="hidden">
+    <div class="bar">
+      <div class="wrap">
+        <span class="timer" id="timer">00:00</span>
+        <span class="prog" id="progress">سؤال ١ من ٢٠</span>
+        <button class="btn ghost" id="exitBtn" style="padding:8px 14px;font-size:13px">خروج</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="muted" id="examTitle" style="margin-bottom:2px"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="prevBtn">السابق</button>
+        <button class="btn" id="nextBtn">التالي</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div style="margin-top:18px">
+        <button class="btn navy wide" id="submitBtn">تسليم الامتحان</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="view-result" class="hidden">
+    <div class="card">
+      <div class="scorewrap">
+        <div class="ring">
+          <svg width="132" height="132" viewBox="0 0 132 132">
+            <circle cx="66" cy="66" r="58" fill="none" stroke="#e8eef5" stroke-width="12"></circle>
+            <circle id="ringArc" cx="66" cy="66" r="58" fill="none" stroke="#0e9f8f" stroke-width="12"
+                    stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4"></circle>
+          </svg>
+          <div class="val" id="scoreVal">0%</div>
+        </div>
+        <div style="flex:1;min-width:200px">
+          <h2 style="margin-bottom:6px" id="resTitle">نتيجتك</h2>
+          <div id="resBadge"></div>
+          <p class="muted" id="resMeta" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+
+      <div class="review" id="reviewBox"></div>
+
+      <div id="certBox" class="cert hidden">
+        <div class="muted" id="certBrand">منصة إفهم كود</div>
+        <h3>شهادة اجتياز</h3>
+        <div class="who" id="certName"></div>
+        <div id="certLine"></div>
+        <div class="row">
+          <span id="certTeacher"></span>
+          <span id="certDate"></span>
+        </div>
+      </div>
+
+      <div class="navrow no-print" style="margin-top:22px;flex-wrap:wrap">
+        <button class="btn" id="againBtn">إعادة المحاولة</button>
+        <button class="btn ghost" id="printBtn">طباعة / حفظ PDF</button>
+        <button class="btn ghost" id="shareBtn">مشاركة النتيجة</button>
+        <button class="btn ghost" id="homeBtn">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var API = (window.API_URL || "").trim();
+  var LS = "efhamcode_attempt_v1";
+
+  var state = {
+    platform: "منصة إفهم كود",
+    teacher: { name: "", title: "", phone: "" },
+    exam: null,
+    questions: [],
+    answers: {},
+    idx: 0,
+    token: "",
+    student: "",
+    deadline: 0,
+    tick: null,
+    lastResult: null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["view-home","view-loading","view-exam","view-result"].forEach(function(v){
+      $(v).classList.toggle("hidden", v !== id);
+    });
+    window.scrollTo(0,0);
+  }
+  function err(msg){
+    var a = $("homeAlert");
+    a.className = "alert err";
+    a.textContent = msg;
+  }
+  function clearErr(){ var a = $("homeAlert"); a.className = "alert"; a.textContent = ""; }
+
+  function api(action, params){
+    return new Promise(function(resolve, reject){
+      if (!API) { reject(new Error("الموقع لسه ما اتظبطش: رابط الخادم ناقص. كلّم المدرس.")); return; }
+      var cb = "cb_" + Math.random().toString(36).slice(2);
+      var q = new URLSearchParams();
+      q.set("action", action);
+      q.set("callback", cb);
+      q.set("_t", String(Date.now()));
+      Object.keys(params || {}).forEach(function(k){ if (params[k] !== undefined && params[k] !== null) q.set(k, params[k]); });
+
+      var script = document.createElement("script");
+      var finished = false;
+      var timer = setTimeout(function(){
+        if (finished) return;
+        finished = true; cleanup();
+        reject(new Error("الخادم بطيء أو مفيش نت. جرّب تاني بعد لحظة."));
+      }, 25000);
+
+      function cleanup(){
+        clearTimeout(timer);
+        try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cb] = function(data){
+        if (finished) return;
+        finished = true; cleanup();
+        if (data && data.ok === false) reject(new Error(data.error || "حصل خطأ."));
+        else resolve(data);
+      };
+      script.onerror = function(){
+        if (finished) return;
+        finished = true; cleanup();
+        reject(new Error("مش قادر أوصل للخادم. اتأكد من الإنترنت، أو كلّم المدرس."));
+      };
+      script.src = API + (API.indexOf("?") >= 0 ? "&" : "?") + q.toString();
+      document.body.appendChild(script);
+    });
+  }
+
+  /* ---------- الرئيسية ---------- */
+  function loadHome(){
+    clearErr();
+    $("startBtn").disabled = false;
+    api("exams", {}).then(function(d){
+      state.platform = d.platform || state.platform;
+      state.teacher = d.teacher || state.teacher;
+      if (d.welcome) $("welcomeText").textContent = d.welcome;
+      paintBrand();
+      renderExams(d.exams || []);
+      show("view-home");
+      document.documentElement.setAttribute("data-ready", "1");
+    }).catch(function(e){
+      renderExams([]);
+      err(e.message);
+      show("view-home");
+      document.documentElement.setAttribute("data-ready", "1");
+    });
+  }
+
+  function paintBrand(){
+    $("brandName").textContent = state.platform;
+    var sub = [];
+    if (state.teacher && state.teacher.title) sub.push(state.teacher.title);
+    $("brandSub").textContent = sub.length ? sub.join(" — ") : "امتحانات إلكترونية";
+    var foot = [];
+    if (state.teacher && state.teacher.name) foot.push(state.teacher.name);
+    if (state.teacher && state.teacher.phone) foot.push(state.teacher.phone);
+    $("footText").textContent = foot.join(" — ");
+  }
+
+  function renderExams(list){
+    var box = $("examList");
+    box.innerHTML = "";
+    var usable = list.filter(function(x){ return x.available >= x.count; });
+    if (!usable.length){
+      $("examsHead").classList.add("hidden");
+      return;
+    }
+    $("examsHead").classList.remove("hidden");
+    usable.forEach(function(x){
+      var el = document.createElement("div");
+      el.className = "examcard";
+      var left = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = x.title || ("امتحان " + x.code);
+      var m = document.createElement("div"); m.className = "meta";
+      var bits = [];
+      if (x.grade) bits.push(x.grade);
+      if (x.unit) bits.push(x.unit);
+      bits.push(x.count + " سؤال");
+      bits.push(x.minutes + " دقيقة");
+      m.textContent = bits.join(" · ");
+      left.appendChild(b); left.appendChild(m);
+      var code = document.createElement("span"); code.className = "code"; code.textContent = x.code;
+      el.appendChild(left); el.appendChild(code);
+      el.addEventListener("click", function(){
+        $("codeInput").value = x.code;
+        $("nameInput").focus();
+      });
+      box.appendChild(el);
+    });
+  }
+
+  /* ---------- بدء ---------- */
+  function startExam(){
+    clearErr();
+    var name = ($("nameInput").value || "").trim();
+    var code = ($("codeInput").value || "").trim();
+    if (name.length < 3) { err("اكتب اسمك بالكامل."); return; }
+    if (!code) { err("اكتب كود الامتحان."); return; }
+
+    var sb = $("startBtn");
+    if (sb.disabled) return;
+    sb.disabled = true;
+    show("view-loading");
+    $("loadingText").textContent = "بنجهز الأسئلة...";
+    api("start", { name: name, code: code }).then(function(d){
+      state.exam = d.exam;
+      state.student = d.student || name;
+      state.questions = d.questions || [];
+      state.answers = {};
+      state.idx = 0;
+      state.token = d.token;
+      state.deadline = Date.now() + (d.exam.minutes * 60 * 1000);
+      saveAttempt();
+      renderExam();
+      show("view-exam");
+      startTimer();
+    }).catch(function(e){
+      sb.disabled = false;
+      show("view-home");
+      err(e.message);
+    });
+  }
+
+  /* ---------- الامتحان ---------- */
+  function renderExam(){
+    $("examTitle").textContent = (state.exam.title || "") + " · " + state.student;
+    var q = state.questions[state.idx];
+    $("qText").textContent = q.text;
+    var box = $("opts");
+    box.innerHTML = "";
+    ["أ","ب","ج","د"].forEach(function(letter, i){
+      var txt = (q.options || [])[i] || "";
+      if (!txt) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (state.answers[q.id] === "ABCD"[i] ? " sel" : "");
+      var l = document.createElement("span"); l.className = "ltr"; l.textContent = letter;
+      var t = document.createElement("span"); t.textContent = txt;
+      b.appendChild(l); b.appendChild(t);
+      b.addEventListener("click", function(){
+        state.answers[q.id] = "ABCD"[i];
+        saveAttempt();
+        renderExam();
+      });
+      box.appendChild(b);
+    });
+
+    $("progress").textContent = "سؤال " + (state.idx + 1) + " من " + state.questions.length;
+    $("prevBtn").disabled = state.idx === 0;
+    $("nextBtn").classList.toggle("hidden", state.idx === state.questions.length - 1);
+    $("submitBtn").classList.toggle("hidden", state.idx !== state.questions.length - 1);
+    renderDots();
+  }
+
+  function renderDots(){
+    var box = $("dots");
+    box.innerHTML = "";
+    state.questions.forEach(function(q, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot" + (state.answers[q.id] ? " done" : "") + (i === state.idx ? " cur" : "");
+      b.textContent = String(i + 1);
+      b.addEventListener("click", function(){ state.idx = i; renderExam(); });
+      box.appendChild(b);
+    });
+  }
+
+  function startTimer(){
+    if (state.tick) clearInterval(state.tick);
+    function paint(){
+      var left = Math.max(0, state.deadline - Date.now());
+      var s = Math.floor(left / 1000);
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      $("timer").textContent = (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      $("timer").classList.toggle("warn", left < 60000);
+      if (left <= 0){
+        clearInterval(state.tick); state.tick = null;
+        doSubmit(true);
+      }
+    }
+    paint();
+    state.tick = setInterval(paint, 1000);
+  }
+
+  function saveAttempt(){
+    try {
+      localStorage.setItem(LS, JSON.stringify({
+        exam: state.exam, questions: state.questions, answers: state.answers,
+        token: state.token, student: state.student, deadline: state.deadline, idx: state.idx
+      }));
+    } catch(e){}
+  }
+  function clearAttempt(){ try { localStorage.removeItem(LS); } catch(e){} }
+
+  function offerResume(){
+    var raw = null;
+    try { raw = localStorage.getItem(LS); } catch(e){}
+    if (!raw) return;
+    var d;
+    try { d = JSON.parse(raw); } catch(e){ clearAttempt(); return; }
+    if (!d || !d.token || !d.questions || !d.questions.length) { clearAttempt(); return; }
+    if (Date.now() > d.deadline) { clearAttempt(); return; }
+    $("resumeBox").classList.remove("hidden");
+    var mins = Math.max(1, Math.round((d.deadline - Date.now()) / 60000));
+    $("resumeText").textContent = (d.exam && d.exam.title ? d.exam.title : "امتحان") + " — " + d.student + " · باقي " + mins + " دقيقة.";
+    $("resumeBtn").onclick = function(){
+      state.exam = d.exam; state.questions = d.questions; state.answers = d.answers || {};
+      state.token = d.token; state.student = d.student; state.deadline = d.deadline; state.idx = d.idx || 0;
+      $("resumeBox").classList.add("hidden");
+      renderExam(); show("view-exam"); startTimer();
+    };
+    $("dropBtn").onclick = function(){ clearAttempt(); $("resumeBox").classList.add("hidden"); };
+  }
+
+  function doSubmit(auto){
+    var answered = state.questions.filter(function(q){ return state.answers[q.id]; }).length;
+    var left = state.questions.length - answered;
+    if (!auto && left > 0){
+      if (!confirm("فاضل " + left + " سؤال من غير إجابة. تسلّم كده؟")) return;
+    }
+    var payload = state.questions.map(function(q){ return { id: q.id, a: state.answers[q.id] || "" }; });
+    var seconds = Math.max(0, Math.round((state.exam.minutes * 60 * 1000 - (state.deadline - Date.now())) / 1000));
+
+    var sub = $("submitBtn");
+    if (sub.disabled) return;
+    sub.disabled = true;
+    if (state.tick) { clearInterval(state.tick); state.tick = null; }
+    show("view-loading");
+    $("loadingText").textContent = "بنصحح ونسجل النتيجة...";
+
+    api("submit", {
+      token: state.token, name: state.student,
+      answers: JSON.stringify(payload), seconds: String(seconds)
+    }).then(function(d){
+      clearAttempt();
+      renderResult(d);
+      show("view-result");
+    }).catch(function(e){
+      sub.disabled = false;
+      if (auto) {
+        // الوقت خلص والرفض غالبًا لأن النتيجة اتسجلت
+        clearAttempt();
+      }
+      show("view-exam");
+      alert(e.message);
+      if (!state.tick) startTimer();
+    });
+  }
+
+  /* ---------- النتيجة ---------- */
+  function renderResult(d){
+    state.lastResult = d;
+    var pct = d.percent || 0;
+    $("scoreVal").textContent = pct + "%";
+    var arc = $("ringArc");
+    var len = 364.4;
+    arc.setAttribute("stroke", d.passed ? "#0e9f8f" : "#d94a4a");
+    arc.setAttribute("stroke-dashoffset", String(len - (len * pct / 100)));
+    $("resTitle").textContent = d.passed ? "مبروك، نجحت" : "لسه محتاج مراجعة";
+    $("resBadge").innerHTML = '<span class="badge ' + (d.passed ? "pass" : "fail") + '">' +
+      (d.passed ? "ناجح" : "لم يجتز") + '</span>';
+    $("resMeta").textContent = d.student + " — " + (d.exam.title || d.exam.code) +
+      " · الدرجة " + d.score + " من " + d.total +
+      " · درجة النجاح " + d.passMark +
+      " · الوقت " + fmtTime(d.seconds);
+
+    var box = $("reviewBox");
+    box.innerHTML = "";
+    if (!d.showAnswers){
+      box.innerHTML = '<p class="muted">المراجعة مقفولة في الامتحان ده. كلّم المدرس لو محتاج تعرف أخطاءك.</p>';
+    } else if (!d.wrong || !d.wrong.length){
+      box.innerHTML = '<p class="muted" style="margin-top:14px">مفيش ولا غلطة. شغل نضيف.</p>';
+    } else {
+      var h = document.createElement("h2");
+      h.style.fontSize = "16px"; h.style.margin = "14px 0 0";
+      h.textContent = "الأخطاء (" + d.wrong.length + ")";
+      box.appendChild(h);
+      d.wrong.forEach(function(w, i){
+        var el = document.createElement("div"); el.className = "rev";
+        var q = document.createElement("p"); q.className = "q"; q.textContent = (i + 1) + ". " + w.text;
+        el.appendChild(q);
+        var chosen = document.createElement("div"); chosen.className = "line";
+        var chTxt = w.chosen ? letterOf(w.chosen) + " — " + (w.options["ABCD".indexOf(w.chosen)] || "") : "مفيش إجابة";
+        chosen.innerHTML = 'إجابتك: <span class="bad">' + esc(chTxt) + '</span>';
+        el.appendChild(chosen);
+        var right = document.createElement("div"); right.className = "line";
+        right.innerHTML = 'الصح: <span class="good">' + esc(letterOf(w.correct) + " — " + (w.options["ABCD".indexOf(w.correct)] || "")) + '</span>';
+        el.appendChild(right);
+        if (w.explain){
+          var ex = document.createElement("div"); ex.className = "exp"; ex.textContent = w.explain;
+          el.appendChild(ex);
+        }
+        box.appendChild(el);
+      });
+    }
+
+    var cert = $("certBox");
+    if (d.passed){
+      cert.classList.remove("hidden");
+      $("certBrand").textContent = state.platform;
+      $("certName").textContent = d.student;
+      $("certLine").textContent = "أتم بنجاح: " + (d.exam.title || d.exam.code) + " — بنتيجة " + d.score + " من " + d.total;
+      $("certTeacher").textContent = (state.teacher && state.teacher.name) ? state.teacher.name : "";
+      $("certDate").textContent = new Date().toLocaleDateString("ar-EG");
+    } else {
+      cert.classList.add("hidden");
+    }
+    $("printBtn").classList.toggle("hidden", !d.passed);
+  }
+
+  function letterOf(letter){
+    var i = "ABCD".indexOf(letter);
+    return i >= 0 ? ["أ","ب","ج","د"][i] : "—";
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function fmtTime(sec){
+    sec = Number(sec) || 0;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + " د " + s + " ث";
+  }
+
+  /* ---------- ربط ---------- */
+  $("startBtn").addEventListener("click", startExam);
+  $("nameInput").addEventListener("keydown", function(e){ if (e.key === "Enter") startExam(); });
+  $("codeInput").addEventListener("keydown", function(e){ if (e.key === "Enter") startExam(); });
+  $("prevBtn").addEventListener("click", function(){ if (state.idx > 0){ state.idx--; saveAttempt(); renderExam(); } });
+  $("nextBtn").addEventListener("click", function(){ if (state.idx < state.questions.length - 1){ state.idx++; saveAttempt(); renderExam(); } });
+  $("submitBtn").addEventListener("click", function(){ doSubmit(false); });
+  $("exitBtn").addEventListener("click", function(){
+    if (confirm("تخرج من الامتحان؟ إجاباتك محفوظة على الجهاز، وتقدر تكمل طول ما الوقت باقي.")){
+      if (state.tick) { clearInterval(state.tick); state.tick = null; }
+      saveAttempt(); loadHome(); offerResume();
+    }
+  });
+  $("againBtn").addEventListener("click", function(){ loadHome(); });
+  $("homeBtn").addEventListener("click", function(){ loadHome(); offerResume(); });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+  $("shareBtn").addEventListener("click", function(){
+    var d = state.lastResult; if (!d) return;
+    var txt = d.student + " — " + (d.exam.title || d.exam.code) + "\n" +
+      "النتيجة: " + d.score + " من " + d.total + " (" + d.percent + "%)\n" +
+      (d.passed ? "ناجح ✅" : "لم يجتز") + "\n" + state.platform;
+    if (navigator.share){
+      navigator.share({ title: "نتيجة الامتحان", text: txt }).catch(function(){});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+    }
+  });
+  window.addEventListener("beforeunload", function(e){
+    if (!$("view-exam").classList.contains("hidden")){ saveAttempt(); }
+  });
+
+  /* ---------- إقلاع ---------- */
+  var pre = new URLSearchParams(location.search).get("exam");
+  if (pre) $("codeInput").value = pre.trim();
+  loadHome();
+  offerResume();
+})();
+</script>
+</body>
+</html>

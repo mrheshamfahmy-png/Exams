@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — إفهم كود</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e9f8f'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' text-anchor='middle' fill='%23062a26'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0f2b46; --navy-2:#173b5e; --teal:#0e9f8f; --teal-2:#0b8578;
+    --gold:#e0a900; --red:#d94a4a; --green:#12855f;
+    --bg:#f2f5f9; --card:#fff; --line:#dfe6ee; --ink:#16222f; --muted:#65758a;
+    --r:14px; --shadow:0 6px 24px rgba(15,43,70,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:14px 0;border-bottom:4px solid var(--teal)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#37c6b3);
+        display:grid;place-items:center;font-weight:800;color:#062a26}
+  .brand h1{font-size:16px;margin:0}
+  .brand p{margin:0;font-size:12px;color:#b9cade}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+  h2{font-size:17px;margin:0 0 12px}
+  h3{font-size:15px;margin:18px 0 8px}
+  .muted{color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+        font:inherit;background:#fbfdff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+  textarea{min-height:90px;resize:vertical;font-family:inherit}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;
+       border:0;font:inherit;font-weight:800;background:var(--teal);color:#fff;cursor:pointer}
+  .btn:hover{background:var(--teal-2)}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn.navy{background:var(--navy)}
+  .btn.danger{background:#fdecec;color:#a12b2b;border:1.5px solid #f5c2c2}
+  .btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row > *{flex:1 1 160px}
+  .row.tight{gap:8px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:820px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid3,.grid4{grid-template-columns:1fr}}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;border-bottom:2px solid var(--line)}
+  .tab{padding:10px 16px;border:0;background:none;font:inherit;font-weight:800;color:var(--muted);
+       cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+  .tab.on{color:var(--navy);border-bottom-color:var(--teal)}
+  .pane{display:none}
+  .pane.on{display:block}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f7fafd;font-size:12.5px;color:var(--muted);font-weight:800;position:sticky;top:0}
+  .scroll{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800}
+  .pill.on{background:#e9f7f2;color:var(--green)}
+  .pill.off{background:#f1f4f8;color:var(--muted)}
+  .pill.pass{background:#e9f7f2;color:var(--green)}
+  .pill.fail{background:#fdecec;color:#a12b2b}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;line-height:1.3}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .alert{border-radius:10px;padding:10px 12px;font-size:13.5px;margin:12px 0;display:none}
+  .alert.err{display:block;background:#fdecec;border:1px solid #f5c2c2;color:#8f2626}
+  .alert.ok{display:block;background:#e9f7f2;border:1px solid #b9e2d3;color:#14624a}
+  .modal{position:fixed;inset:0;background:rgba(15,43,70,.55);display:none;align-items:flex-start;
+         justify-content:center;padding:20px;overflow:auto;z-index:50}
+  .modal.on{display:flex}
+  .modal .box{background:#fff;border-radius:16px;max-width:760px;width:100%;padding:20px;margin:auto}
+  .modal h2{display:flex;justify-content:space-between;align-items:center}
+  .code{font-family:ui-monospace,Consolas,monospace;direction:ltr;letter-spacing:1px}
+  .hidden{display:none !important}
+  .hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .center{max-width:460px;margin:8vh auto}
+  .steps{background:#f7fafd;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14px}
+  .steps ol{padding-inline-start:20px;margin:6px 0}
+  .steps li{margin:6px 0}
+  code{background:#eef3f8;border-radius:6px;padding:1px 6px;font-size:12.5px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">إ</div>
+      <div>
+        <h1>لوحة التحكم — إفهم كود</h1>
+        <p>إدارة الأسئلة والامتحانات والنتائج</p>
+      </div>
+    </div>
+    <div id="headActions" class="hidden">
+      <button class="btn ghost sm" id="logoutBtn">خروج</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- الدخول -->
+  <section id="authView">
+    <div class="card center">
+      <h2 id="authTitle">دخول لوحة التحكم</h2>
+      <p class="muted" id="authHint">اكتب كلمة السر بتاعتك.</p>
+      <div id="authAlert" class="alert"></div>
+
+      <div id="setupFields" class="hidden">
+        <label for="setupCode">كود الإعداد</label>
+        <input id="setupCode" type="text" placeholder="موجود في تاب «الإعدادات» في الشيت" autocomplete="off">
+        <p class="hint">هتلاقيه في الشيت: تاب «الإعدادات» ← الصف اللي مكتوب جنبه setup_code.</p>
+      </div>
+
+      <div style="margin-top:12px">
+        <label for="passInput">كلمة السر</label>
+        <input id="passInput" type="password" placeholder="كلمة السر" autocomplete="current-password">
+      </div>
+      <div id="pass2Wrap" class="hidden" style="margin-top:12px">
+        <label for="pass2Input">تأكيد كلمة السر</label>
+        <input id="pass2Input" type="password" placeholder="اكتبها تاني" autocomplete="new-password">
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn" id="authBtn">دخول</button>
+      </div>
+      <p class="hint" style="margin-top:14px">كلمة السر متخزنة مشفرة على السيرفر، ومش موجودة في الموقع ولا في الشيت.</p>
+    </div>
+  </section>
+
+  <!-- التطبيق -->
+  <section id="appView" class="hidden">
+    <div class="tabs">
+      <button class="tab on" data-pane="questions">الأسئلة</button>
+      <button class="tab" data-pane="exams">الامتحانات</button>
+      <button class="tab" data-pane="results">النتائج</button>
+      <button class="tab" data-pane="settings">الإعدادات</button>
+      <button class="tab" data-pane="guide">دليل الاستخدام</button>
+    </div>
+
+    <div class="pane on" id="pane-questions">
+      <div class="card">
+        <div class="row" style="align-items:flex-end">
+          <div><label>بحث في نص السؤال</label><input id="qSearch" type="text" placeholder="كلمة..."></div>
+          <div><label>الصف</label><select id="qGrade"></select></div>
+          <div><label>الوحدة</label><select id="qUnit"></select></div>
+          <div><label>الحالة</label><select id="qActive"><option value="">الكل</option><option value="1">مفعّل</option><option value="0">موقوف</option></select></div>
+          <div style="flex:0 0 auto"><button class="btn" id="qAddBtn">+ سؤال جديد</button></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div style="flex:0 0 auto"><button class="btn ghost" id="qImportBtn">لصق أسئلة بالجملة</button></div>
+          <div class="muted" id="qCount" style="flex:1 1 auto;align-self:center"></div>
+        </div>
+        <div id="qAlert" class="alert"></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>#</th><th>الصف</th><th>الوحدة</th><th>السؤال</th><th>الإجابة</th><th>الحالة</th><th></th></tr></thead>
+            <tbody id="qBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-exams">
+      <div class="card">
+        <div class="row">
+          <div style="flex:0 0 auto"><button class="btn" id="eAddBtn">+ امتحان جديد</button></div>
+          <div class="muted" style="flex:1 1 auto;align-self:center">الامتحان بيسحب أسئلة عشوائية من البنك حسب الصف والوحدة والنموذج.</div>
+        </div>
+        <div id="eAlert" class="alert"></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>الكود</th><th>العنوان</th><th>الصف</th><th>الوحدة</th><th>عدد</th><th>المدة</th><th>الحالة</th><th>لينك الطالب</th><th></th></tr></thead>
+            <tbody id="eBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-results">
+      <div class="card">
+        <div class="stats" id="rStats"></div>
+        <div class="row" style="margin-top:14px">
+          <div><label>امتحان</label><select id="rExam"></select></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="rExportBtn">تصدير Excel/CSV</button></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="rRefreshBtn">تحديث</button></div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>التاريخ</th><th>الامتحان</th><th>الطالب</th><th>الصف</th><th>الدرجة</th><th>النسبة</th><th>الحالة</th><th>الوقت</th></tr></thead>
+            <tbody id="rBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-settings">
+      <div class="card">
+        <h2>بيانات المنصة</h2>
+        <div id="sAlert" class="alert"></div>
+        <div class="grid3">
+          <div><label>اسم المنصة</label><input id="sPlatform" type="text"></div>
+          <div><label>اسم المدرس</label><input id="sTeacher" type="text"></div>
+          <div><label>رقم التليفون</label><input id="sPhone" type="text"></div>
+        </div>
+        <div style="margin-top:12px"><label>اللقب الظاهر للطلبة</label><input id="sTitle" type="text"></div>
+        <div style="margin-top:12px"><label>رسالة الترحيب</label><input id="sWelcome" type="text"></div>
+        <div style="margin-top:16px"><button class="btn" id="sSaveBtn">حفظ</button></div>
+      </div>
+      <div class="card">
+        <h2>تغيير كلمة السر</h2>
+        <div id="pAlert" class="alert"></div>
+        <div class="grid3">
+          <div><label>كلمة السر الجديدة</label><input id="pNew" type="password" autocomplete="new-password"></div>
+          <div><label>تأكيدها</label><input id="pNew2" type="password" autocomplete="new-password"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn navy" id="pSaveBtn">تغيير</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-guide">
+      <div class="card">
+        <h2>دليل سريع</h2>
+        <div class="steps">
+          <h3 style="margin-top:0">إضافة سؤال</h3>
+          <ol>
+            <li>تاب «الأسئلة» ← «+ سؤال جديد».</li>
+            <li>اكتب الصف والوحدة (نفس الكتابة اللي في باقي الأسئلة عشان التجميع يشتغل).</li>
+            <li>اكتب السؤال والأربع اختيارات، وحدد الإجابة الصحيحة.</li>
+          </ol>
+          <h3>عمل امتحان</h3>
+          <ol>
+            <li>تاب «الامتحانات» ← «+ امتحان جديد».</li>
+            <li>الكود اللي بتكتبه هو اللي الطلبة هيدخلوه، وابعد عن المسافات (مثال: MEDIA1).</li>
+            <li>لو سيبت الوحدة أو النموذج فاضي، الامتحان بيسحب من كل الأسئلة في الصف.</li>
+            <li>خلّي «مفتوح» = مفتوح، وبعد كده انسخ لينك الطالب وابعته.</li>
+            <li>بعد الحصة اقفله عشان محدش يدخل بعد كده.</li>
+          </ol>
+          <h3>متابعة النتائج</h3>
+          <ol>
+            <li>تاب «النتائج» بيعرض كل المحاولات، ومتوسط الدرجات ونسبة النجاح.</li>
+            <li>«تصدير Excel/CSV» بينزّل ملف تفتحه في إكسل.</li>
+          </ol>
+          <p class="muted" style="margin-top:14px">ملحوظة: كود الامتحان مش سر. اللي عنده اللينك والكود يقدر يمتحن، والاسم بيتكتب بإيد الطالب. كلمة سر اللوحة هي اللي بتحمي الأسئلة والنتائج.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة السؤال -->
+  <div class="modal" id="qModal">
+    <div class="box">
+      <h2><span id="qModalTitle">سؤال جديد</span><button class="btn ghost sm" id="qModalClose">إغلاق</button></h2>
+      <div id="qModalAlert" class="alert"></div>
+      <div class="grid4">
+        <div><label>الصف</label><input id="fGrade" type="text" placeholder="مثال: ٢ث"></div>
+        <div><label>المادة</label><input id="fSubject" type="text" placeholder="مثال: برمجة"></div>
+        <div><label>الوحدة</label><input id="fUnit" type="text" placeholder="مثال: الدرس الثاني"></div>
+        <div><label>النموذج</label><input id="fModel" type="text" placeholder="مثال: نموذج ١ (اختياري)"></div>
+      </div>
+      <div style="margin-top:12px"><label>نص السؤال</label><textarea id="fText"></textarea></div>
+      <div class="grid4" style="margin-top:12px">
+        <div><label>أ</label><input id="fA" type="text"></div>
+        <div><label>ب</label><input id="fB" type="text"></div>
+        <div><label>ج</label><input id="fC" type="text"></div>
+        <div><label>د</label><input id="fD" type="text"></div>
+      </div>
+      <div class="grid3" style="margin-top:12px">
+        <div><label>الإجابة الصحيحة</label>
+          <select id="fCorrect"><option value="A">أ</option><option value="B">ب</option><option value="C">ج</option><option value="D">د</option></select>
+        </div>
+        <div><label>الحالة</label>
+          <select id="fActive"><option value="1">مفعّل</option><option value="0">موقوف</option></select>
+        </div>
+      </div>
+      <div style="margin-top:12px"><label>الشرح (يظهر للطالب بعد التسليم)</label><textarea id="fExplain"></textarea></div>
+      <div class="row" style="margin-top:16px">
+        <div style="flex:0 0 auto"><button class="btn" id="qSaveBtn">حفظ</button></div>
+        <div style="flex:0 0 auto"><button class="btn ghost" id="qCancelBtn">إلغاء</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الاستيراد -->
+  <div class="modal" id="impModal">
+    <div class="box">
+      <h2><span>لصق أسئلة بالجملة</span><button class="btn ghost sm" id="impClose">إغلاق</button></h2>
+      <div id="impAlert" class="alert"></div>
+      <p class="muted">انسخ الصفوف من إكسل والصقها هنا. كل سطر = سؤال، والأعمدة بالترتيب:</p>
+      <p class="muted code" style="direction:rtl">الصف | المادة | الوحدة | النموذج | السؤال | أ | ب | ج | د | الإجابة | الشرح</p>
+      <p class="hint">الإجابة تكتبها أ / ب / ج / د (أو صح / غلط). الأعمدة اللي مش محتاجها سيبها فاضية بس لازم الفاصلة (Tab) موجودة.</p>
+      <textarea id="impText" style="min-height:200px;direction:rtl"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div style="flex:0 0 auto"><button class="btn" id="impGo">استورد</button></div>
+        <div class="muted" id="impInfo" style="flex:1 1 auto;align-self:center"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الامتحان -->
+  <div class="modal" id="eModal">
+    <div class="box">
+      <h2><span id="eModalTitle">امتحان جديد</span><button class="btn ghost sm" id="eModalClose">إغلاق</button></h2>
+      <div id="eModalAlert" class="alert"></div>
+      <div class="grid3">
+        <div><label>كود الامتحان</label><input id="xCode" type="text" class="code" placeholder="MEDIA1"></div>
+        <div><label>العنوان</label><input id="xTitle" type="text" placeholder="أنواع الوسائط"></div>
+        <div><label>الصف</label><input id="xGrade" type="text" placeholder="٢ث"></div>
+      </div>
+      <div class="grid3" style="margin-top:12px">
+        <div><label>المادة</label><input id="xSubject" type="text"></div>
+        <div><label>الوحدة</label><input id="xUnit" type="text"></div>
+        <div><label>النموذج</label><input id="xModel" type="text"></div>
+      </div>
+      <div class="grid4" style="margin-top:12px">
+        <div><label>عدد الأسئلة</label><input id="xCount" type="number" min="1" value="20"></div>
+        <div><label>درجة النجاح</label><input id="xPass" type="number" min="0" value="12"></div>
+        <div><label>المدة (دقيقة)</label><input id="xMinutes" type="number" min="1" value="30"></div>
+        <div><label>مفتوح؟</label><select id="xOpen"><option value="1">مفتوح</option><option value="0">مغلق</option></select></div>
+      </div>
+      <div class="grid3" style="margin-top:12px">
+        <div><label>إظهار الإجابات بعد التسليم</label><select id="xShow"><option value="1">نعم</option><option value="0">لا</option></select></div>
+        <div><label>ترتيب عشوائي للأسئلة</label><select id="xShuffle"><option value="1">نعم</option><option value="0">لا</option></select></div>
+      </div>
+      <p class="hint" id="xPool"></p>
+      <div class="row" style="margin-top:16px">
+        <div style="flex:0 0 auto"><button class="btn" id="xSaveBtn">حفظ</button></div>
+        <div style="flex:0 0 auto"><button class="btn ghost" id="xCancelBtn">إلغاء</button></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
