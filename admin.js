@@ -130,13 +130,35 @@
       } else {
         showAuth();
       }
+      showForm();
       document.documentElement.setAttribute("data-ready", "1");
     }).catch(function (e) {
-      $("authTitle").textContent = "مشكلة في الاتصال";
-      $("authHint").textContent = e.message;
-      showAuth();
+      showOffline(e.message);
       document.documentElement.setAttribute("data-ready", "1");
     });
+  }
+
+  function showForm() {
+    $("offlineBox").classList.add("hidden");
+    $("authSubmitWrap").classList.remove("hidden");
+    $("authFootNote").classList.remove("hidden");
+    $("passInput").parentNode.classList.remove("hidden");
+    $("setupFields").classList.toggle("hidden", !setupMode);
+    $("pass2Wrap").classList.toggle("hidden", !setupMode);
+    $("authBtn").disabled = false;
+  }
+
+  function showOffline(why) {
+    showAuth();
+    $("authTitle").textContent = "مش قادر أوصل للخادم";
+    $("authHint").textContent = "اللوحة محتاجة تتصل بخادم الشيت الأول، وبعدها تظهر خانات الدخول.";
+    $("offlineWhy").textContent = why || "";
+    $("offlineBox").classList.remove("hidden");
+    $("authSubmitWrap").classList.add("hidden");
+    $("authFootNote").classList.add("hidden");
+    if ($("passInput").parentNode) $("passInput").parentNode.classList.add("hidden");
+    if ($("setupFields")) $("setupFields").classList.add("hidden");
+    if ($("pass2Wrap")) $("pass2Wrap").classList.add("hidden");
   }
 
   function showAuth() {
@@ -184,6 +206,12 @@
   });
 
   $("passInput").addEventListener("keydown", function (e) { if (e.key === "Enter") $("authBtn").click(); });
+  $("retryBtn").addEventListener("click", function () {
+    $("offlineBox").classList.add("hidden");
+    $("authTitle").textContent = "بنتأكد من الخادم...";
+    $("authHint").textContent = "لحظة.";
+    boot();
+  });
   $("logoutBtn").addEventListener("click", function () {
     saveToken("");
     showAuth();

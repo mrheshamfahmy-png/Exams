@@ -126,10 +126,24 @@
         <label for="pass2Input">تأكيد كلمة السر</label>
         <input id="pass2Input" type="password" placeholder="اكتبها تاني" autocomplete="new-password">
       </div>
-      <div style="margin-top:16px">
+      <div style="margin-top:16px" id="authSubmitWrap">
         <button class="btn" id="authBtn">دخول</button>
       </div>
-      <p class="hint" style="margin-top:14px">كلمة السر متخزنة مشفرة على السيرفر، ومش موجودة في الموقع ولا في الشيت.</p>
+      <p class="hint" style="margin-top:14px" id="authFootNote">كلمة السر متخزنة مشفرة على السيرفر، ومش موجودة في الموقع ولا في الشيت.</p>
+
+      <div id="offlineBox" class="hidden" style="margin-top:16px;text-align:right">
+        <div class="steps" style="background:#fdf6f6;border-color:#f3c9c9">
+          <b>اللوحة مش قادرة توصل للخادم.</b>
+          <p class="hint" id="offlineWhy" style="margin:8px 0"></p>
+          <ol style="padding-inline-start:20px;margin:6px 0;font-size:13.5px">
+            <li>اتأكد إن النت شغال، واعمل تحديث للصفحة (Ctrl+F5).</li>
+            <li>لو فيه مانع إعلانات أو VPN، اقفله للصفحة دي وجرب تاني.</li>
+            <li>جرّب متصفح تاني (Chrome مثلًا).</li>
+            <li>لو لسه مش شغال، ابعت رسالة وإنستنكت هيتابع معاك.</li>
+          </ol>
+          <button class="btn ghost sm" id="retryBtn" style="margin-top:8px">إعادة المحاولة</button>
+        </div>
+      </div>
     </div>
   </section>
 
